@@ -1,7 +1,8 @@
-// src/App.tsx
 import React from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import "@solana/wallet-adapter-react-ui/styles.css";
+// Make sure to import your new global CSS file for the scrollbar
+import "./index.css";
 
 import { NotificationProvider } from "./contexts/notification_context";
 import { AuthProvider } from "./contexts/auth_context";
@@ -16,13 +17,12 @@ import { AuthPage } from "./pages/auth";
 
 const App: React.FC = () => {
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="h-screen bg-background flex flex-col">
       <Navigation />
-      <main className="flex-grow">
+      <main className="flex-grow md:overflow-y-auto">
         <Routes>
           <Route path="/auth" element={<AuthPage />} />
           <Route path="/blink" element={<BlinkClientPage />} />
-          
           <Route
             path="/"
             element={

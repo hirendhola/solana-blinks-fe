@@ -2,7 +2,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { WalletMultiButton } from "@solana/wallet-adapter-react-ui";
-import { ModeToggle } from "@/components/mode-toggle";
 import { useAuth } from "@/contexts/auth_context";
 import { signOut } from "@/lib/auth-client";
 import { useNotifications } from "@/contexts/notification_context";
@@ -74,18 +73,17 @@ export const Navigation = () => {
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <WalletMultiButton />
-          <ModeToggle />
 
           {isAuthenticated ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
-                  variant="ghost"
-                  className="relative h-8 w-8 rounded-full"
+                  variant="link"
+                  className="relative h-8 w-8 mb-0.5 ml-2 shadow-2xl" 
                 >
-                  <Avatar className="h-8 w-8">
+                  <Avatar className="h-11 w-11 ">
                     <AvatarFallback>
                       {getInitials(user?.name || null)}
                     </AvatarFallback>
@@ -116,7 +114,9 @@ export const Navigation = () => {
             </DropdownMenu>
           ) : (
             <Link to="/auth">
-              <Button size="sm">Login</Button>
+              <Button size="lg" variant="outline" className="mb-2">
+                Login
+              </Button>
             </Link>
           )}
         </div>

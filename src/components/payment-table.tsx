@@ -57,7 +57,6 @@ export const PaymentTable: React.FC<PaymentTableProps> = ({
           <EmptyState onCreateClick={onCreateClick} />
         ) : (
           <div>
-            {/* 2. DESKTOP VIEW: A standard table, hidden on mobile */}
             <Table className="hidden md:table">
               <TableHeader>
                 <TableRow>

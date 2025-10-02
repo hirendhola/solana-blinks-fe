@@ -4,40 +4,56 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(0.9067 0 0);
-  /* I've changed this main green color to be less bright */
-  --foreground: oklch(0.72 0.19 148);
-  --card: oklch(0.8078 0 0);
-  --card-foreground: oklch(0.72 0.19 148);
-  --popover: oklch(0.8078 0 0);
-  --popover-foreground: oklch(0.72 0.19 148);
-  --primary: oklch(0.72 0.19 148);
-  --primary-foreground: oklch(0 0 0);
-  --secondary: oklch(0.5999 0 0);
-  --secondary-foreground: oklch(0.72 0.19 148);
-  --muted: oklch(0.7058 0 0);
-  --muted-foreground: oklch(0.65 0.15 148);
-  --accent: oklch(0.6534 0 0);
-  --accent-foreground: oklch(0.72 0.19 148);
+  /* --- REBUILT LIGHT THEME --- */
+  /* Philosophy: Crisp, high-contrast "paper" look with a strong green accent. */
+
+  /* 1. Backgrounds: Set to a very light gray (almost white) for a soft feel, with pure white for cards. */
+  --background: oklch(0.98 0.01 100);
+  --card: oklch(1 0 0);
+  --popover: oklch(1 0 0);
+  --sidebar: oklch(0.99 0 0);
+
+  /* 2. Foregrounds (Text): Changed to a very dark gray for maximum readability. */
+  --foreground: oklch(0.15 0.01 100);
+  --card-foreground: oklch(0.15 0.01 100);
+  --popover-foreground: oklch(0.15 0.01 100);
+  --sidebar-foreground: oklch(0.15 0.01 100);
+
+  /* 3. Primary Accent: Made the green darker and more saturated so white text can be placed on it. */
+  --primary: oklch(0.55 0.18 148);
+  --primary-foreground: oklch(1 0 0); /* White text for high contrast on the new primary green */
+  --sidebar-primary: oklch(0.55 0.18 148);
+  --sidebar-primary-foreground: oklch(1 0 0);
+
+  /* 4. Secondary & Muted Tones: Adjusted to be subtle grays that work well with the dark text. */
+  --secondary: oklch(0.92 0.01 100);
+  --secondary-foreground: oklch(0.30 0.01 100);
+  --muted: oklch(0.92 0.01 100);
+  --muted-foreground: oklch(0.45 0.01 100);
+  --accent: oklch(0.92 0.01 100);
+  --accent-foreground: oklch(0.15 0.01 100);
+  --sidebar-accent: oklch(0.92 0.01 100);
+  --sidebar-accent-foreground: oklch(0.15 0.01 100);
+
+  /* 5. Borders & Rings: Changed from harsh black to a softer gray, using the primary green for focus rings. */
+  --border: oklch(0.90 0.01 100);
+  --sidebar-border: oklch(0.90 0.01 100);
+  --input: oklch(0.90 0.01 100);
+  --ring: oklch(0.55 0.18 148 / 0.8);
+  --sidebar-ring: oklch(0.55 0.18 148 / 0.8);
+
+  /* Destructive state remains similar */
   --destructive: oklch(0.6280 0.2577 29.2339);
   --destructive-foreground: oklch(1.0000 0 0);
-  --border: oklch(0 0 0);
-  --input: oklch(0.7058 0 0);
-  --ring: oklch(0.72 0.19 148);
-  /* Adjusted chart colors for the new theme */
-  --chart-1: oklch(0.72 0.19 148);
-  --chart-2: oklch(0.68 0.17 148);
-  --chart-3: oklch(0.62 0.15 148);
-  --chart-4: oklch(0.56 0.13 148);
-  --chart-5: oklch(0.50 0.11 148);
-  --sidebar: oklch(0.8078 0 0);
-  --sidebar-foreground: oklch(0.72 0.19 148);
-  --sidebar-primary: oklch(0.72 0.19 148);
-  --sidebar-primary-foreground: oklch(0 0 0);
-  --sidebar-accent: oklch(0.6534 0 0);
-  --sidebar-accent-foreground: oklch(0.72 0.19 148);
-  --sidebar-border: oklch(0 0 0);
-  --sidebar-ring: oklch(0.72 0.19 148);
+
+  /* Chart colors now use the darker, more saturated primary green */
+  --chart-1: oklch(0.55 0.18 148);
+  --chart-2: oklch(0.60 0.18 148);
+  --chart-3: oklch(0.65 0.18 148);
+  --chart-4: oklch(0.70 0.18 148);
+  --chart-5: oklch(0.75 0.18 148);
+
+  /* --- UNCHANGED FROM ORIGINAL --- */
   --font-sans: "Roboto Mono", monospace;
   --font-serif: "Roboto Mono", monospace;
   --font-mono: "Roboto Mono", monospace;
@@ -60,10 +76,11 @@
   --spacing: 0.25rem;
 }
 
+/* --- DARK THEME IS 100% UNCHANGED --- */
 .dark {
-  --background: oklch(0.05 0 0); /* Made background almost black */
+  --background: oklch(0.05 0 0);
   --foreground: oklch(0.72 0.19 148);
-  --card: oklch(0.10 0 0); /* Darker cards */
+  --card: oklch(0.10 0 0);
   --card-foreground: oklch(0.72 0.19 148);
   --popover: oklch(0.10 0 0);
   --popover-foreground: oklch(0.72 0.19 148);
@@ -77,7 +94,7 @@
   --accent-foreground: oklch(0.72 0.19 148);
   --destructive: oklch(0.6280 0.2577 29.2339);
   --destructive-foreground: oklch(1.0000 0 0);
-  --border: oklch(0.72 0.19 148 / 0.5); /* Semi-transparent border */
+  --border: oklch(0.72 0.19 148 / 0.5);
   --input: oklch(0.15 0 0);
   --ring: oklch(0.72 0.19 148);
   --chart-1: oklch(0.72 0.19 148);
@@ -102,7 +119,6 @@
   --shadow-blur: 0px;
   --shadow-spread: 0px;
   --shadow-opacity: 100%;
-  /* Shadow color uses the new primary green for a glowing effect */
   --shadow-color: oklch(0.72 0.19 148);
   --shadow-2xs: 4px 4px 0px 0px oklch(0.72 0.19 148 / 0.5);
   --shadow-xs: 4px 4px 0px 0px oklch(0.72 0.19 148 / 0.5);
@@ -225,3 +241,28 @@
   opacity: 0.6 !important;
 }
 
+/* For Webkit-based browsers (Chrome, Safari, new Edge) */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: hsl(var(--border));
+  border-radius: 20px;
+  border: 3px solid hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: hsl(var(--primary));
+}
+
+/* For Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--border)) hsl(var(--background));
+}

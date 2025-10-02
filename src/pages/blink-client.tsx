@@ -1,13 +1,29 @@
 // src/pages/blink-client.tsx
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { CONFIG } from "@/config";
 import { useBlinkClient } from "@/hooks/use-blink-client";
 import { truncateAddress } from "@/utils";
 import { useWallet } from "@solana/wallet-adapter-react";
-import { AlertCircle, AlertTriangle, CheckCircle, Info, Loader2, Send, Wallet, ExternalLink, Copy } from "lucide-react";
+import {
+  AlertCircle,
+  AlertTriangle,
+  CheckCircle,
+  Info,
+  Loader2,
+  Send,
+  Wallet,
+  ExternalLink,
+  Copy,
+} from "lucide-react";
 import { useNotifications } from "@/contexts/notification_context";
 import { copyToClipboard } from "@/utils";
 
@@ -49,9 +65,7 @@ export const BlinkClientPage: React.FC = () => {
       <Card>
         <CardHeader>
           <CardTitle>Solana Blink Client</CardTitle>
-          <CardDescription>
-            Test your Solana Actions by entering a Blink URL below
-          </CardDescription>
+          <CardDescription>Pay with a Solana Blink URL. </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="flex gap-2">
@@ -62,8 +76,8 @@ export const BlinkClientPage: React.FC = () => {
               placeholder="https://your-api.com/api/actions/pay/..."
               className="flex-1"
             />
-            <Button 
-              onClick={loadAction} 
+            <Button
+              onClick={loadAction}
               disabled={!actionUrl || loading}
               variant="outline"
             >
@@ -71,18 +85,14 @@ export const BlinkClientPage: React.FC = () => {
               Load
             </Button>
             {actionUrl && (
-              <Button
-                onClick={handleCopyUrl}
-                variant="ghost"
-                size="icon"
-              >
+              <Button onClick={handleCopyUrl} variant="ghost" size="icon">
                 <Copy className="h-4 w-4" />
               </Button>
             )}
           </div>
-          <p className="text-xs text-muted-foreground mt-2">
+          {/* <p className="text-xs text-muted-foreground mt-2">
             Tip: Create a payment link on the Dashboard and paste its action URL here
-          </p>
+          </p> */}
         </CardContent>
       </Card>
 
@@ -209,7 +219,7 @@ export const BlinkClientPage: React.FC = () => {
         </Card>
       )}
 
-      {!actionData && !loading && (
+      {/* {!actionData && !loading && (
         <Alert>
           <Info className="h-4 w-4" />
           <AlertTitle>Getting Started</AlertTitle>
@@ -223,7 +233,7 @@ export const BlinkClientPage: React.FC = () => {
             </p>
           </AlertDescription>
         </Alert>
-      )}
+      )} */}
     </div>
   );
 };
