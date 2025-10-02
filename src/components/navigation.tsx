@@ -1,69 +1,124 @@
-import { useLocation, Link as RouterLink, useNavigate } from "react-router-dom";
-import { Home, Link2, Shield, ArrowLeft } from "lucide-react";
+// src/components/navigation.tsx
+import { Link, useLocation } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 import { WalletMultiButton } from "@solana/wallet-adapter-react-ui";
-import { Button } from "@/components/ui/button"; // 1. Import the Button component
+import { ModeToggle } from "@/components/mode-toggle";
+import { useAuth } from "@/contexts/auth_context";
+import { signOut } from "@/lib/auth-client";
+import { useNotifications } from "@/contexts/notification_context";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { LogOut, User, Zap } from "lucide-react";
 
-export const Navigation: React.FC = () => {
+export const Navigation = () => {
   const location = useLocation();
-  const navigate = useNavigate(); // 2. Get the navigate function
+  const { isAuthenticated, user } = useAuth();
+  const { showToast } = useNotifications();
+
+  const handleSignOut = async () => {
+    try {
+      await signOut();
+      showToast("Logged out successfully", "success");
+    } catch (error) {
+      if (error instanceof Error) showToast("Failed to logout", "error");
+    }
+  };
+
+  const getInitials = (name: string | null) => {
+    if (!name) return "U";
+    return name
+      .split(" ")
+      .map((n) => n[0])
+      .join("")
+      .toUpperCase()
+      .slice(0, 2);
+  };
 
   return (
-    <nav className="border-b bg-background">
-      <div className="container mx-auto px-6">
-        <div className="flex h-16 items-center justify-between">
-          <div className="flex items-center gap-4">
-            {" "}
-            {/* Adjusted gap for the new button */}
-            <div className="flex items-center gap-2">
-              <Shield className="h-6 w-6" />
-              <a
-                href="https://hirenx.in"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-lg font-semibold"
-              >
-                Hirenx.in
-              </a>
-            </div>
-            {location.pathname !== "/" && (
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => navigate(-1)}
-                title="Go back"
-                className="cursor-pointer"
-              >
-                <ArrowLeft className="h-5 w-5" />
-              </Button>
+    <nav className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="container mx-auto px-4 py-3 flex items-center justify-between">
+        <div className="flex items-center gap-6">
+          <Link
+            to={isAuthenticated ? "/" : "/blink"}
+            className="flex items-center gap-2 font-bold text-lg"
+          >
+            <Zap className="h-5 w-5" />
+            Solana Blinks
+          </Link>
+          <div className="hidden md:flex gap-4">
+            {isAuthenticated && (
+              <Link to="/">
+                <Button
+                  variant={location.pathname === "/" ? "default" : "ghost"}
+                  size="sm"
+                >
+                  Dashboard
+                </Button>
+              </Link>
             )}
-            <div className="hidden md:flex gap-4">
-              {" "}
-              {/* Hide links on small screens */}
-              <RouterLink
-                to="/"
-                className={`flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-md transition-colors ${
-                  location.pathname === "/"
-                    ? "bg-secondary text-secondary-foreground"
-                    : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
-                }`}
+            <Link to="/blink">
+              <Button
+                variant={location.pathname === "/blink" ? "default" : "ghost"}
+                size="sm"
               >
-                <Home size={16} />
-                Dashboard
-              </RouterLink>
-              <RouterLink
-                to="/blink"
-                className={`flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-md transition-colors ${
-                  location.pathname.startsWith("/blink")
-                    ? "bg-secondary text-secondary-foreground"
-                    : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
-                }`}
-              >
-                <Link2 size={16} />
-                Blink Client
-              </RouterLink>
-            </div>
+                Pay with Blink
+              </Button>
+            </Link>
           </div>
+        </div>
+
+        <div className="flex items-center gap-3">
           <WalletMultiButton />
+          <ModeToggle />
+
+          {isAuthenticated ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  className="relative h-8 w-8 rounded-full"
+                >
+                  <Avatar className="h-8 w-8">
+                    <AvatarFallback>
+                      {getInitials(user?.name || null)}
+                    </AvatarFallback>
+                  </Avatar>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="w-56" align="end" forceMount>
+                <DropdownMenuLabel className="font-normal">
+                  <div className="flex flex-col space-y-1">
+                    <p className="text-sm font-medium leading-none">
+                      {user?.name || "User"}
+                    </p>
+                    <p className="text-xs leading-none text-muted-foreground">
+                      {user?.email}
+                    </p>
+                  </div>
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem disabled>
+                  <User className="mr-2 h-4 w-4" />
+                  <span>Profile</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={handleSignOut}>
+                  <LogOut className="mr-2 h-4 w-4" />
+                  <span>Log out</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+            <Link to="/auth">
+              <Button size="sm">Login</Button>
+            </Link>
+          )}
         </div>
       </div>
     </nav>

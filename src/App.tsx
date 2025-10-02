@@ -1,17 +1,18 @@
+// src/App.tsx
 import React from "react";
-import {
-  BrowserRouter,
-  Routes,
-  Route,
-} from "react-router-dom";
-
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import "@solana/wallet-adapter-react-ui/styles.css";
+
 import { NotificationProvider } from "./contexts/notification_context";
+import { AuthProvider } from "./contexts/auth_context";
 import { AppWalletProvider } from "./providers/wallet_provider";
 import { Navigation } from "./components/navigation";
+import { Footer } from "./components/footer";
+import { ProtectedRoute } from "./components/protected-route";
+
 import { DashboardPage } from "./pages/dashboard";
 import { BlinkClientPage } from "./pages/blink-client";
-import { Footer } from "./components/footer";
+import { AuthPage } from "./pages/auth";
 
 const App: React.FC = () => {
   return (
@@ -19,8 +20,17 @@ const App: React.FC = () => {
       <Navigation />
       <main className="flex-grow">
         <Routes>
-          <Route path="/" element={<DashboardPage />} />
+          <Route path="/auth" element={<AuthPage />} />
           <Route path="/blink" element={<BlinkClientPage />} />
+          
+          <Route
+            path="/"
+            element={
+              <ProtectedRoute>
+                <DashboardPage />
+              </ProtectedRoute>
+            }
+          />
         </Routes>
       </main>
       <Footer />
@@ -30,11 +40,13 @@ const App: React.FC = () => {
 
 const SolanaBlinksApp: React.FC = () => (
   <BrowserRouter>
-    <AppWalletProvider>
-      <NotificationProvider>
-        <App />
-      </NotificationProvider>
-    </AppWalletProvider>
+    <AuthProvider>
+      <AppWalletProvider>
+        <NotificationProvider>
+          <App />
+        </NotificationProvider>
+      </AppWalletProvider>
+    </AuthProvider>
   </BrowserRouter>
 );
 
