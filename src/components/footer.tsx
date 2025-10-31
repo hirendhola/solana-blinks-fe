@@ -4,7 +4,6 @@ import { ModeToggle } from "./mode-toggle";
 export const Footer = () => (
   <footer className="w-full border-t bg-background text-sm text-muted-foreground">
     <div className="container mx-auto flex flex-col items-center justify-between gap-6 px-6 py-8 sm:flex-row">
-      {/* Left Section: Branding and Credit */}
       <div className="text-center sm:text-left">
         <p className="font-semibold text-foreground">
           Solana Blinks Payment System
@@ -32,7 +31,6 @@ export const Footer = () => (
         </div>
       </div>
 
-      {/* Right Section: Network Status, Links, and Theme Toggle */}
       <div className="flex items-center gap-6">
         <div className="hidden items-center gap-2 md:flex">
           <span className="text-muted-foreground">Network:</span>
@@ -43,7 +41,7 @@ export const Footer = () => (
         <div className="h-6 w-px bg-border" />
         <div className="flex items-center gap-4">
           <a
-            href="https://github.com"
+            href="https://github.com/hirendhola"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
@@ -52,7 +50,7 @@ export const Footer = () => (
             <i className="ri-github-fill"></i>
           </a>
           <a
-            href="https://twitter.com"
+            href="https://x.com/HIRENDHOLA1"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Twitter"
